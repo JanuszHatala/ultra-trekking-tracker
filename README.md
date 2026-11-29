@@ -93,3 +93,10 @@ cd v2_unified/engine
 npm run build
 ```
 *Generates: Production build inside `v2_unified/engine/dist/`.*
+
+---
+
+## Knowledge Base & Release Notes
+- [RELEASE_NOTES.md](RELEASE_NOTES.md) - Plain-language release notes for every published version.
+- [docs/kb/INDEX.md](docs/kb/INDEX.md) - Canonical project Knowledge Base (features, architectural decisions, backlog, and engineering changelog).
+- [.agents/rules/knowledge-base.md](.agents/rules/knowledge-base.md) and [.agents/rules/git-workflow.md](.agents/rules/git-workflow.md) - Repository governance and release documentation rules.

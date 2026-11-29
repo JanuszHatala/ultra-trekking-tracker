@@ -37,5 +37,11 @@ All development and automated assistant actions in this repository must strictly
   gh pr create --base main --head <branch-name> --title "<type>: <description>" --body "<details>"
   ```
 - All automated GitHub Actions CI status checks (`web-check`, `android-check`) must pass.
+- Verify Knowledge Base and release notes compliance per `.agents/rules/knowledge-base.md` before opening or merging the PR.
 - Merge the Pull Request cleanly into `main` using `gh pr merge --squash` or `gh pr merge --merge`.
 - Clean up the local and remote feature branch after merge, then update local `main`.
+
+## 5. Knowledge Base & Release Notes Sync
+- Every feature, fix, architectural change, or released version PR **MUST** comply with `.agents/rules/knowledge-base.md`:
+  - Update `docs/kb/` (`FEATURES.md`, `DECISIONS.md`, `BACKLOG.md`, `CHANGELOG.md`, `INDEX.md`) atomically on the same branch/PR as the code changes.
+  - For every released/published version, describe the release in plain user language in root `RELEASE_NOTES.md` and update version metadata in `docs/kb/INDEX.md` and `docs/kb/CHANGELOG.md` before opening or merging the PR.
