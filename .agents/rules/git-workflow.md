@@ -21,11 +21,14 @@ All development and automated assistant actions in this repository must strictly
   git config user.email "janusz.hatala@gmail.com"
   ```
 
-## 3. Local Verification Prior to Push
+## 3. Local Verification Prior to Push (Low-CI-Burn Discipline)
 - All changes must be verified locally before pushing to remote:
   - Web checks: lint and build verification (`npm run lint`, `npm run build` where applicable).
   - Android checks: unit tests and build compilation (`./gradlew test --no-daemon`, `./gradlew assembleDebug --no-daemon`).
 - Never push broken or unverified code to remote branches.
+- **Local-first push discipline**: Batch changes locally and push to remote only when ready for PR review/merge rather than after every intermediate edit, minimizing CI minute and storage burn.
+- **Local multi-thread sync**: When working across multiple local AI threads on the same machine, share changes locally between feature branches (`git rebase` or `git cherry-pick`) instead of pushing intermediate commits to GitHub just to transfer state.
+- Keep `main` clean and follow the repository's branching and PR rules.
 
 ## 4. Pull Request Protocol
 - All work branches must be pushed to remote origin.

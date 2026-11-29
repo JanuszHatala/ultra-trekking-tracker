@@ -82,9 +82,10 @@ jobs:
         run: ./gradlew assembleDebug --no-daemon
 
       - name: Upload Test Report Artifacts
-        if: always()
+        if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: android-test-reports
           path: app_source/android/app/build/reports/tests/
+          retention-days: 1
           if-no-files-found: ignore

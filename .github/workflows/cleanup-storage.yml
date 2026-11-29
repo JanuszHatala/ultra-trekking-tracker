@@ -1,0 +1,52 @@
+name: Cleanup Actions Storage
+
+on:
+  schedule:
+    - cron: '17 3 * * 0'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  cleanup:
+    name: Prune Old Artifacts and Caches
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Delete artifacts older than 1 day
+        run: |
+          ids=$(gh api "repos/$REPO/actions/artifacts" --paginate --jq '
+            .artifacts[]
+            | select(.expired == false and ((.created_at | sub("\\.[0-9]+Z$"; "Z") | fromdateiso8601) < (now - 86400)))
+            | .id
+          ')
+          if [ -z "$ids" ]; then
+            echo "No artifacts older than 1 day found."
+            exit 0
+          fi
+          echo "$ids" | while IFS= read -r id; do
+            [ -n "$id" ] || continue
+            echo "Deleting artifact $id"
+            gh api -X DELETE "repos/$REPO/actions/artifacts/$id"
+          done
+
+      - name: Delete caches unused for more than 3 days
+        run: |
+          ids=$(gh api "repos/$REPO/actions/caches" --paginate --jq '
+            .actions_caches[]
+            | select(((.last_accessed_at | sub("\\.[0-9]+Z$"; "Z") | fromdateiso8601) < (now - 259200)))
+            | .id
+          ')
+          if [ -z "$ids" ]; then
+            echo "No caches unused for more than 3 days found."
+            exit 0
+          fi
+          echo "$ids" | while IFS= read -r id; do
+            [ -n "$id" ] || continue
+            echo "Deleting cache $id"
+            gh api -X DELETE "repos/$REPO/actions/caches/$id"
+          done
